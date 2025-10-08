@@ -1,0 +1,88 @@
+
+    </style>
+</head>
+<body>
+    <div id="topoQuiz">
+        <img src="onepiece.png" alt="One Piece Logo" style="max-width: 300px;">
+        <h1>Quiz One Piece</h1>
+    </div>
+
+    <!-- Botão da Nami -->
+    <button onclick="mostrarPergunta('nami')" id="botaoPerguntaNami">Pergunta sobre Nami</button>
+    <div id="perguntaNami" class="resposta">
+        <h2>A Nami é ruiva ou morena?</h2>
+        <button class="botaoRespostaNami" onclick="responder('correta', this)">Ruiva</button>
+        <button class="botaoRespostaNami" onclick="responder('errada', this)">Morena</button>
+    </div>
+
+    <!-- Botão da Robin -->
+    <button onclick="mostrarPergunta('robin')" id="botaoPerguntaRobin">Pergunta sobre Robin</button>
+    <div id="perguntaRobin" class="resposta">
+        <h2>O nome dela é Nico Robin ou Robinizie?</h2>
+        <button class="botaoRespostaRobin" onclick="responderRobin('correta', this)">Nico Robin</button>
+        <button class="botaoRespostaRobin" onclick="responderRobin('errada', this)">Robinizie</button>
+    </div>
+
+    <!-- Botão da Zoro -->
+    <button onclick="mostrarPergunta('zoro')" id="botaoPerguntaZoro">Pergunta sobre Zoro</button>
+    <div id="perguntaZoro" class="resposta">
+        <h2>Qual a cor do cabelo do Zoro?</h2>
+        <button class="botaoRespostaZoro" onclick="responderZoro('correta', this)">Verde</button>
+        <button class="botaoRespostaZoro" onclick="responderZoro('errada', this)">Azul</button>
+    </div>
+
+    <script>
+        function mostrarPergunta(personagem) {
+            // Esconde todas as perguntas antes de mostrar a desejada
+            document.querySelectorAll('.resposta').forEach(div => {
+                div.style.display = 'none';
+            });
+
+            // Muda o fundo e mostra a pergunta correspondente
+            if (personagem === 'nami') {
+                document.body.style.backgroundColor = "orange";
+                document.getElementById("perguntaNami").style.display = "block";
+            } else if (personagem === 'robin') {
+                document.body.style.backgroundColor = "purple";
+                document.getElementById("perguntaRobin").style.display = "block";
+            } else if (personagem === 'zoro') {
+                document.body.style.backgroundColor = "green";
+                document.getElementById("perguntaZoro").style.display = "block";
+            }
+        }
+
+        function responder(resposta, botao) {
+            const botoes = document.querySelectorAll(".botaoRespostaNami");
+            botoes.forEach(b => b.disabled = true);
+
+            if (resposta === "correta") {
+                botao.style.backgroundColor = "green";
+            } else {
+                botao.style.backgroundColor = "red";
+            }
+        }
+
+        function responderRobin(resposta, botao) {
+            const botoes = document.querySelectorAll(".botaoRespostaRobin");
+            botoes.forEach(b => b.disabled = true);
+
+            if (resposta === "correta") {
+                botao.style.backgroundColor = "green";
+            } else {
+                botao.style.backgroundColor = "red";
+            }
+        }
+
+        function responderZoro(resposta, botao) {
+            const botoes = document.querySelectorAll(".botaoRespostaZoro");
+            botoes.forEach(b => b.disabled = true);
+
+            if (resposta === "correta") {
+                botao.style.backgroundColor = "green";
+            } else {
+                botao.style.backgroundColor = "red";
+            }
+        }
+    </script>
+</body>
+</html>
